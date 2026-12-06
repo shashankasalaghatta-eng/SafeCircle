@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070d" />
+  <title>SafeCircle (.apk) — 3D Showcase &amp; Safety Dashboard</title>
+  <link rel="icon" type="image/png" href="assets/safecircle-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Minimal Single-Line Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#showcase" class="brand">
+        <img src="assets/safecircle-logo.png" alt="SafeCircle Logo" class="brand-logo" />
+        <span>SafeCircle</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#showcase">3D Demo</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#guide">How It Works &amp; Install</a>
+        <a href="#developer">Developer</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="pill pill-emerald"><span class="dot"></span> No Login Required</span>
+        <a href="downloads/SafeCircle.apk" download="SafeCircle.apk" class="btn btn-primary btn-sm">⬇ Download .apk</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CENTERPIECE: Scroll-Triggered 3D Mobile Showcase -->
+    <section id="showcase" class="showcase-track">
+      <div class="showcase-sticky">
+        <div class="hero-headline">
+          <span class="pill pill-crimson"><span class="dot"></span> SafeCircle v1.0.0 • com.safecircle.app • 25.6 MB</span>
+          <h1><span class="gradient-text">SafeCircle</span></h1>
+          <p>Scroll to rotate the 3D Android device &amp; explore every screen — download directly, no login required.</p>
+        </div>
+
+        <!-- Left Callout | 3D Phone Centerpiece | Right Callout -->
+        <div class="stage-arena">
+          <div id="callout-left" class="callout-panel">
+            <div id="left-kicker" class="callout-kicker">01 • WOMEN'S SAFETY</div>
+            <h2 id="left-title" class="callout-title">One-Tap Emergency SOS</h2>
+            <p id="left-sub" class="callout-sub">Instant haptic alert, 110dB synthesized PCM siren, and quick-defense triggers.</p>
+            <div id="left-tags" class="callout-tags"></div>
+          </div>
+
+          <div id="phone-stage" class="phone-stage">
+            <div id="phone-spotlight" class="phone-spotlight"></div>
+            <div id="phone-rig" class="phone-rig">
+              <div class="layer-back"></div>
+              <div class="layer-rail-1"></div>
+              <div class="layer-rail-2"></div>
+              <div class="layer-rail-3"></div>
+              <div class="side-btn"></div>
+              <div class="phone-front">
+                <div class="phone-cam"></div>
+                <div id="phone-screen" class="phone-screen"></div>
+                <div id="glass-sheen" class="glass-sheen"></div>
+              </div>
+              <div id="float-top" class="float-3d top">🔊 110dB Live Siren</div>
+              <div id="float-bottom" class="float-3d bottom">⚡ One-Tap SOS</div>
+            </div>
+          </div>
+
+          <div id="callout-right" class="callout-panel">
+            <div class="callout-kicker" style="color:#c7d2fe;">DIRECT APK • ANDROID 8.0+</div>
+            <h2 id="right-title" class="callout-title">Built for Zero-Delay Access</h2>
+            <p id="right-sub" class="callout-sub">Launches straight into protection without account walls or sign-in friction.</p>
+            <div id="right-tags" class="callout-tags" style="margin-bottom:14px;"></div>
+            <a href="downloads/SafeCircle.apk" download="SafeCircle.apk" class="btn btn-primary btn-sm" style="width:100%;">
+              ⬇ Download SafeCircle.apk
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase-bottom">
+          <div class="stage-pills" role="tablist" aria-label="3D Phone Screens">
+            <button class="stage-pill active" data-stage="0">1. SOS Home</button>
+            <button class="stage-pill" data-stage="1">2. Escalation HUD</button>
+            <button class="stage-pill" data-stage="2">3. Defenders</button>
+            <button class="stage-pill" data-stage="3">4. AI Shield</button>
+            <button class="stage-pill" data-stage="4">5. Audit &amp; Circle</button>
+          </div>
+          <div class="scroll-bar" aria-hidden="true"><div id="scroll-bar-fill" class="scroll-bar-fill"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compact Interactive Dashboard -->
+    <section id="dashboard" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="pill pill-indigo">Interactive Preview</span>
+            <h2>Live Safety &amp; AI Dashboard</h2>
+          </div>
+          <a href="downloads/SafeCircle.apk" download="SafeCircle.apk" class="btn btn-primary btn-sm">⬇ Download .apk (25.6 MB)</a>
+        </div>
+
+        <div class="grid-2">
+          <!-- SOS Escalation Mini-Sim -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3 style="margin:0;font-size:1rem;">🚨 SOS 0s → 90s Escalation</h3>
+              <span id="sos-pill" class="pill pill-emerald"><span class="dot"></span> IDLE</span>
+            </div>
+            <div id="sos-timeline" class="tl-row"></div>
+            <div style="display:flex;gap:8px;">
+              <button id="btn-sos-go" class="btn btn-primary btn-sm" style="flex:1;">▶ Trigger Demo SOS</button>
+              <button id="btn-sos-stop" class="btn btn-emerald btn-sm">✓ I Am Safe</button>
+            </div>
+          </div>
+
+          <!-- AI Cyber-Shield Quick Check -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+              <h3 style="margin:0;font-size:1rem;">🛡️ AI Cyber-Shield Risk Check</h3>
+              <span id="shield-sev" class="pill pill-crimson">CRITICAL</span>
+            </div>
+            <div class="chip-row">
+              <button class="chip selected" data-sample="threat">Violence Threat</button>
+              <button class="chip" data-sample="shame">Body Shaming</button>
+              <button class="chip" data-sample="harass">Extortion</button>
+              <button class="chip" data-sample="safe">Safe Chat</button>
+            </div>
+            <textarea id="shield-in" class="shield-input" aria-label="Message to scan">I will find you after school and beat you up, watch your back</textarea>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;">
+              <span style="color:var(--muted);">Risk Score</span>
+              <strong id="shield-score" class="mono">92%</strong>
+            </div>
+            <div class="risk-track"><div id="shield-fill" class="risk-fill"></div></div>
+            <div id="shield-tokens" style="margin-bottom:10px;"></div>
+            <button id="btn-shield-run" class="btn btn-indigo btn-sm" style="width:100%;">Run AI Audit</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ultra-Concise 3-Card Essentials: How It Works | How It's Developed | Download & Install -->
+    <section id="guide" class="section" style="padding-top:10px;">
+      <div class="container">
+        <div class="grid-3">
+          <div class="card">
+            <span class="pill pill-crimson">How It Works</span>
+            <h3 style="margin:10px 0 4px;font-size:1.05rem;">Dual Protection Engine</h3>
+            <ul class="compact-list">
+              <li><span class="badge-num">1</span><span><strong>SOS &amp; 112:</strong> 0s→90s radius expansion, live GPS beacon &amp; 110dB PCM siren.</span></li>
+              <li><span class="badge-num">2</span><span><strong>Trust Score:</strong> Ranks police-verified defenders (0–100 VTS).</span></li>
+              <li><span class="badge-num">3</span><span><strong>AI Shield:</strong> Offline NLP scores 5 harm vectors + exports to Helpline 1930.</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-indigo">How It's Developed</span>
+            <h3 style="margin:10px 0 4px;font-size:1.05rem;">Kotlin + Compose MVVM</h3>
+            <ul class="compact-list">
+              <li><span class="badge-num">K</span><span><strong>UI &amp; Build:</strong> Kotlin 2.2.10, Jetpack Compose Material 3, AGP 9.5.3.</span></li>
+              <li><span class="badge-num">D</span><span><strong>Persistence:</strong> Room SQLite 2.8.4 (<code>incident_reports</code>, <code>contacts</code>, <code>volunteers</code>).</span></li>
+              <li><span class="badge-num">S</span><span><strong>Hardware:</strong> FusedLocation 21.3, CameraX 1.4, AudioTrack 44.1 kHz, API 26–35.</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="pill pill-emerald">Download &amp; Install</span>
+            <h3 style="margin:10px 0 4px;font-size:1.05rem;">4 Steps • No Login Needed</h3>
+            <ul class="compact-list">
+              <li><span class="badge-num">1</span><span>Tap <strong>Download .apk</strong> (<code>25.6 MB</code>) to save on Android 8.0+.</span></li>
+              <li><span class="badge-num">2</span><span>Open <code>SafeCircle.apk</code> from Notifications or Files.</span></li>
+              <li><span class="badge-num">3</span><span>Enable <strong>Allow from this source</strong> if Android asks.</span></li>
+              <li><span class="badge-num">4</span><span>Tap <strong>Install</strong> &amp; launch directly — zero sign-up required.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact Developer & Service Contact Footer -->
+  <footer id="developer" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:8px;">
+            <img src="assets/safecircle-logo.png" alt="SafeCircle Logo" class="brand-logo" />
+            <span>SafeCircle</span>
+          </div>
+          <p style="margin:0 0 10px;color:var(--muted);font-size:0.84rem;">
+            Direct Android <code>.apk</code> showcase &amp; AI-powered safety platform. Built for instant emergency protection.
+          </p>
+          <span class="pill pill-emerald"><span class="dot"></span> No Login Required</span>
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <h3 style="margin:0 0 6px;font-size:0.95rem;">Builder &amp; Developer Details</h3>
+          <div class="contact-item">
+            <span>Developers / Builders</span>
+            <strong style="display:block;line-height:1.55;">
+              Sharath V S<br />
+              Shashank A S<br />
+              Srajan V Hebbar<br />
+              Srujan B J
+            </strong>
+          </div>
+          <div class="contact-item"><span>Package &amp; Version</span><strong class="mono">com.safecircle.app • v1.0.0</strong></div>
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <h3 style="margin:0 0 6px;font-size:0.95rem;">Service Contact</h3>
+          <div class="contact-item"><span>Service Email</span><a href="mailto:safecircle.support@example.com" style="color:#c7d2fe;text-decoration:none;font-weight:600;">safecircle.support@example.com</a></div>
+          <div class="contact-item">
+            <span>Mobile Contact</span>
+            <div style="display:grid;gap:4px;margin-top:4px;font-weight:600;line-height:1.45;">
+              <a href="tel:+917483738465" style="color:#6ee7b7;text-decoration:none;">+91-7483738465</a>
+              <a href="tel:+918618629701" style="color:#6ee7b7;text-decoration:none;">+91-8618629701</a>
+              <a href="tel:+918618767191" style="color:#6ee7b7;text-decoration:none;">+91-8618767191</a>
+              <a href="tel:+918277107048" style="color:#6ee7b7;text-decoration:none;">+91-8277107048</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Quick Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Quick Navigation">
+    <a href="#showcase" class="dock-link">3D Demo</a>
+    <a href="#dashboard" class="dock-link">Dashboard</a>
+    <a href="#guide" class="dock-link">Install</a>
+    <a href="#developer" class="dock-link">Contact</a>
+    <a href="downloads/SafeCircle.apk" download="SafeCircle.apk" class="btn btn-primary btn-sm">⬇ .apk</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
